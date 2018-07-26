@@ -55,7 +55,7 @@ __Transacciones__
      Bitcoin       | RxChain
     :-------------:|:-------------:
     Script input   | Input
-    Script output  | Receta output
+    Script output  | Output
     Spent          | Readable   
   
  * __Comportamiento de las transacciones en Back-End.__
