@@ -77,6 +77,9 @@ __Transacciones__
          * Se comprueba la firma del *payload* encriptado;
          * Se realiza la *proof of work*.
 
+      __Observación.__  
+      Notemos que la receta hecha por César es la receta output en el diagrama y así se genera la transacción inicial Tx<sub>0</sub>.
+
   2. Jesús esa interesado en la información que contiene la receta de Mariano y el acepta transferir sus receta (puede ser que a cambio Mariano recibe un pago con una criptomoneda); en este caso se tiene que se hace una transacción, entonces ocurre:       
    
       * En Prescrypto 
@@ -88,3 +91,8 @@ __Transacciones__
       * En RxChain    
          * Se comprueba la firma del *payload* encriptado con llave pública de Mariano;
          * Se realiza la *proof of work*.
+ 
+      __Observaciones.__  
+      Notemos que la receta de César para Mariano es la receta input en el diagrama y la receta de Mariano para Jesús es la receta output, así se genera la transacción inicial Tx<sub>1</sub>.  
+  
+      Además la receta de César para Mariano ahora tiene *readable* igual a False, por lo tanto Mariano no puede volverla a transferir y tampoco puede acceder a ella.
