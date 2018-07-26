@@ -95,4 +95,4 @@ __Transacciones__
       __Observaciones.__  
       Notemos que la receta de César para Mariano es la receta input y la receta de Mariano para Jesús es la receta output en el diagrama respectivamente, así se genera la transacción Tx<sub>1</sub>.  
 
-      Además la receta de César para Mariano ahora tiene *readable* igual a False, por lo tanto Mariano no puede volverla a transferir y tampoco puede acceder a ella.
+      Además la receta de César para Mariano ahora tiene *readable* igual a False, por lo tanto Mariano no puede volverla a transferir y tampoco puede acceder a ella; ya que Jesús ahora es el dueño de la dicha receta.
