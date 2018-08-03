@@ -13,17 +13,17 @@ __Transacciones__
      Este campo es de tipo booleano, y comprueba si la *signature* del *Output* es True o False, es decir verificamos que la *data* llego sin modificaciones desde el front-end.
    * *Hash id*  
      Este campo aplica un hash con el método sha-256 a toda la información del *Output*, ademas de ser un id para dichos datos.   
-   * *Hash before*  
-     Este campo *hash rx before* que es igual a cero, por ser un transacción inicial.
+   * *Previous hash*  
+     Este campo es igual a cero, por ser un transacción inicial.
    
-      ![codecogseqn 7](https://user-images.githubusercontent.com/28746720/43283052-75885fe0-90dd-11e8-8a90-2de817596cf4.png)
+      ![codecogseqn](https://user-images.githubusercontent.com/28746720/43654754-f1f328fa-9711-11e8-9d22-2aed2acf1bf4.png)
 
       *Composición de una transacción inicial*  
 
    __Observación.__  
    El campo *readable* es el indicador para saber si el usuario puede o no transferir los datos.   
          
-   Ahora que ya tengo una transacción inicial, me gustaría transferir mis datos, entonces se define una __transacción__ como un elemento que contiene un *input*, *output*, *validate*, *hash id* y *hash before*.  
+   Ahora que ya tengo una transacción inicial, me gustaría transferir mis datos, entonces se define una __transacción__ como un elemento que contiene un *input*, *output*, *validate*, *hash id* y *previous hash*.  
   
    Como podemos notar solo agregamos el concepto de *input* a la definición de transacción inicial, expliquemos que hace el concepto nuevo y como cambian los existentes.  
 
@@ -32,23 +32,24 @@ __Transacciones__
    * *Output*    
      Es compuesto en el front-end por los campos *data*, *public key* de quien recibe los datos, una *signature* con la *private key* de quien envía los datos. Además se completa en el back-end con el campo *readable* igual a True.
    * *Validate*  
-     Es un campo de tipo booleano y la forma de validar para este caso en la siguiente: 
+     Es una función que valida la transacción y lo hace de la siguien te forma: 
       * Con el *hash* del input buscamos si coincide con algún *hash id* de una transacción;
       * Se obtiene la *public key* del *output* de esa transacción;
       * Se hace la verificación de la signature con dicha llave pública.
          * True:  
-           Quiere decir que el usuario si es el ultimo dueño de los datos, la transferencia es válida.
+           Quiere decir que el usuario si es el último dueño de los datos, la transferencia es válida.
          * False:  
-           Quiere decir que el usuario no es el ultimo dueño de los datos, la transferencia no es válida.
+           Quiere decir que el usuario no es el último dueño de los datos, la transferencia no es válida.
    * *Hash id*  
      Este campo aplica un hash con el método sha-256 a toda la información del *Input* y *Output*, además de ser un id para dichos datos.
-   * *Hash before*  
+   * *Previous hash*  
      Este campo toma el valor del *hash id* de la transacción anterior.      
    
-     ![codecogseqn 9](https://user-images.githubusercontent.com/28746720/43289698-6448a03c-90f1-11e8-95c3-039e3ce3750f.png)
+     ![codecogseqn 1](https://user-images.githubusercontent.com/28746720/43655114-49469afa-9713-11e8-860b-b3b38ed6b9cc.png)
+
      *Comportamiento de una transacción inicial con una transacción en Back-End*
    
-    Al contener recetas una transacción, entonces se tiene que la relación que existe entre ellos es de muchos a muchos, es decir, una receta puede tener más de una transacción y una transacción puede tener mas de una receta.      
+    Al contener recetas una transacción, entonces se tiene que la relación que existe entre ellos es de muchos a muchos, es decir, una receta puede tener más de una transacción y una transacción puede tener más de una receta.      
       
    Por último en la tabla siguiente se comparan los conceptos utilizados en RxChain y en Bitcoin, a manera de que si el lector conoce bitcoin pueda asociarlos.
    
@@ -86,7 +87,7 @@ __Transacciones__
    1. Mariano tiene datos que quiere guardar en RxChain, al hacerlo él esta creando una transacción inicial, entonces ocurre:        
    
       * En Front-End. 
-         * Mariano ingresa a una Wallet con sus llaves públicas y privadas; 
+         * Mariano ingresa a una Wallet con sus llave pública y privada; 
          * Encripta los datos con su llave pública;
          * Firma el payload<sup>[2](#nota2)</sup> encriptado con su llave privada.
       * En Back-End.    
@@ -96,7 +97,11 @@ __Transacciones__
          * Se asigna el valor de cero al *hash before*;          
          * Se realiza la *proof of work*;
          * Se crea o no un block en RxChain.
-
+       
+       *Observación*  
+       En la imagen del "Comportamiento de una transacción inicial con una transacción en Back-End", se tiene que en este caso la llave privada de Mariano le corresponde la 
+![codecogseqn 2](https://user-images.githubusercontent.com/28746720/43655394-1b9f8c1e-9714-11e8-9cae-9e10cd0577d0.png).
+ 
    2. Ahora que Mariano tiene sus datos en RxChain, quiere compartirlos con César, pues él esta esa interesado en sus datos; Mariano el acepta transferir sus datos (a cambio puede recibe un pago con una criptomoneda); en este caso se tiene que se hace una transacción, entonces ocurre:       
    
       * En Front-End
@@ -114,7 +119,10 @@ __Transacciones__
          * Se realiza la *proof of work*;
          * Se crea o no un block en RxChain.    
          
-      __Observaciones.__  
-      Notemos que los datos para Mariano ahora tiene *readable* igual a False, por lo tanto Mariano no puede volverla a transferir y tampoco puede acceder a ellos; ya que ahora César es el dueño de los datos.
+      *Observación*  
+       En la imagen del "Comportamiento de una transacción inicial con una transacción en Back-End", se tiene que en este caso la llave privada de Mariano le corresponde la 
+![codecogseqn 2](https://user-images.githubusercontent.com/28746720/43655394-1b9f8c1e-9714-11e8-9cae-9e10cd0577d0.png) y a César le corresponde la ![codecogseqn 3](https://user-images.githubusercontent.com/28746720/43655581-cde064b6-9714-11e8-878d-5e66d0fcad9f.png).  
 
+       Además Notemos que los datos para Mariano ahora tiene *readable* igual a False, por lo tanto Mariano no puede volverla a transferir y tampoco puede acceder a ellos; ya que ahora César es el dueño de los datos y estan encriptados con su llave pública.
+      
       <sup name="nota2">2</sup> Diremos que el payload son los componentes del output generados en el back-end
