@@ -94,13 +94,12 @@ __Transacciones__
          * Se comprueba la firma del *payload* encriptado, en el campo *validate*;
          * Se agrega el valor del campo *readable* en el output; 
          * Se calcula el *hash id* de la transacción;
-         * Se asigna el valor de cero al *hash before*;          
+         * Se asigna el valor de cero al *previous hash*;          
          * Se realiza la *proof of work*;
          * Se crea o no un block en RxChain.
        
        *Observación*  
-       En la imagen del "Comportamiento de una transacción inicial con una transacción en Back-End", se tiene que en este caso la llave privada de Mariano le corresponde la 
-![codecogseqn 2](https://user-images.githubusercontent.com/28746720/43655394-1b9f8c1e-9714-11e8-9cae-9e10cd0577d0.png).
+       En la imagen del "Comportamiento de una transacción inicial con una transacción en Back-End", se tiene que en este caso la llave privada de Mariano le corresponde la *public key<sub>rx<sub>0</sub></sub>*.
  
    2. Ahora que Mariano tiene sus datos en RxChain, quiere compartirlos con César, pues él esta esa interesado en sus datos; Mariano el acepta transferir sus datos (a cambio puede recibe un pago con una criptomoneda); en este caso se tiene que se hace una transacción, entonces ocurre:       
    
@@ -115,14 +114,13 @@ __Transacciones__
          * Se comprueba la firma del *payload* encriptado, descripto en la definición de transacción;
          * Se agrega el valor del campo *readable* en el output; 
          * Se calcula el *hash id* de la transacción;
-         * Se asigna el valor correspondiente al *hash before*, es decir, el valor del *hash id* de la Tx<sub>0</sub>;          
+         * Se asigna el valor correspondiente al *previous hash*, es decir, el valor del *hash id* de la Tx<sub>0</sub>;          
          * Se realiza la *proof of work*;
          * Se crea o no un block en RxChain.    
          
       *Observación*  
-       En la imagen del "Comportamiento de una transacción inicial con una transacción en Back-End", se tiene que en este caso la llave privada de Mariano le corresponde la 
-![codecogseqn 2](https://user-images.githubusercontent.com/28746720/43655394-1b9f8c1e-9714-11e8-9cae-9e10cd0577d0.png) y a César le corresponde la ![codecogseqn 3](https://user-images.githubusercontent.com/28746720/43655581-cde064b6-9714-11e8-878d-5e66d0fcad9f.png).  
+       En la imagen del "Comportamiento de una transacción inicial con una transacción en Back-End", se tiene que en este caso la llave privada de Mariano le corresponde la *public key<sub>rx<sub>0</sub></sub>* y a César le corresponde la *public key<sub>rx<sub>1</sub></sub>*.
 
-       Además Notemos que los datos para Mariano ahora tiene *readable* igual a False, por lo tanto Mariano no puede volverla a transferir y tampoco puede acceder a ellos; ya que ahora César es el dueño de los datos y estan encriptados con su llave pública.
+       Además Notemos que los datos para Mariano ahora tiene *readable* igual a False, por lo tanto Mariano no puede volverla a transferir y tampoco puede acceder a ellos; ya que ahora César es el dueño de los datos por que los datos estan encriptados con su llave pública.
       
       <sup name="nota2">2</sup> Diremos que el payload son los componentes del output generados en el back-end
